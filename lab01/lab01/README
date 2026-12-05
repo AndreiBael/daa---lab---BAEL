@@ -1,0 +1,81 @@
+Bael, Andrei Lawrence D.
+9409-AY226
+I hope to learn more about my course
+
+# Lab 01: Algorithms, Edge Cases, and Search Efficiency
+
+## Part 4: Debugging and Edge Cases
+
+### 4.1 Testing `find_max_v1`
+
+| Test | Input | `find_max_v1` returns | Correct answer | Pass? |
+| :--- | :--- | :--- | :--- | :--- |
+| 1. Normal | `[4, 9, 2, 7]` | 9 | 9 | Yes |
+| 2. Negatives | `[-5, -2, -9]` | 0 | -2 | No |
+| 3. One item | `[5]` | 5 | 5 | Yes |
+| 4. All the same | `[3, 3, 3]` | 3 | 3 | Yes |
+| 5. Sorted backwards | `[4, 3, 2, 1]` | 4 | 4 | Yes |
+| 6. Empty list | `[]` | 0 | None (or Error) | No |
+
+### Why `find_max_v1` Failed on Edge Cases
+* **Negatives (`[-5, -2, -9]`):** `max_val` is initialized to `0`. Because `0` is greater than every negative number in the list, the `if` condition never triggers and the function falsely returns `0`.
+* **Empty list (`[]`):** The `for` loop does not execute at all when the list has no elements, causing the function to return the initial `0` even though there is no maximum value.
+* **Fix:** Initialize `max_val = A[0]` and raise a `ValueError` when `len(A) == 0`.
+
+---
+
+## Part 5: Linear Search vs. Binary Search
+
+### 5.2 Search Comparisons on `[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]`
+
+| Target (`key`) | Linear Search `(index, checks)` | Binary Search `(index, checks)` |
+| :--- | :--- | :--- |
+| 23 | (5, 6) | (5, 3) |
+| 2 | (0, 1) | (0, 3) |
+| 91 | (9, 10) | (9, 4) |
+| 40 | (-1, 10) | (-1, 4) |
+
+### 5.3 Worst-Case Check Counts
+
+| n (list size) | Linear search checks | Binary search checks | Linear ÷ binary |
+| :--- | :--- | :--- | :--- |
+| 10 | 10 | 4 | 2.5 |
+| 100 | 100 | 7 | 14.3 |
+| 1,000 | 1,000 | 10 | 100.0 |
+| 10,000 | 10,000 | 14 | 714.3 |
+| 100,000 | 100,000 | 17 | 5,882.4 |
+| 1,000,000 | 1,000,000 | 20 | 50,000.0 |
+
+### Questions
+1. **When `n` becomes 10 times bigger, what happens to the linear search count? What about binary search?**
+   The linear search count also becomes 10 times bigger (matching `n`), since checking values one by one causes the checks to grow at the exact same rate. Meanwhile, because binary search halves the remaining list on each step, its check count barely increases—only going up by about 3 to 4 checks each time `n` grows 10 times larger (from 4 up to 20).
+
+2. **In the lecture, we said binary search needs about 20 checks for 1,000,000 names. Does your table agree?**
+   Yes, my table directly agrees—at `n = 1,000,000`, binary search took exact 20 checks.
+
+3. **Binary search is much faster. Why can't we always use it?**
+   Binary search requires the data to be sorted first (and sorting unsorted data has a high cost), and it requires direct/random index access in memory (like an array), so it cannot be used efficiently on data structures like linked lists.
+
+---
+
+## Part 6: Timing Execution Speed (`n = 1,000,000`)
+
+| Metric | Run 1 | Run 2 | Run 3 |
+| :--- | :--- | :--- | :--- |
+| Linear search time (s) | 0.082695 | 0.084830 | 0.081193 |
+| Binary search time (s) | 0.000015 | 0.000015 | 0.000018 |
+
+### 6.1 Questions
+1. **Run it 3 times. Are the times exactly the same each run? Why or why not?**
+   No, the times are slightly different each run (for example, linear search took `0.082695 s`, `0.084830 s`, and `0.081193 s`). Even though the code is the exact same, the computer is handling other background programs and operating system processes at the same time, causing minor speed fluctuations.
+
+2. **Compare your times with a classmate's. Are they the same? What does this tell you about using a stopwatch to compare algorithms?**
+   No, a classmate's times will be different because their computer has different hardware (such as a faster or slower CPU and different background load). This tells us that using a stopwatch is unreliable for comparing algorithms across different machines—counting the number of operations/checks is much more consistent and fair.
+
+---
+
+## Part 7 & Final Reflection
+1.
+ The coding parts, quite embarassingly even in my 2nd year as you can say, I currently as of now cannot or have difficulty doing the coding bits, especially even the ones with 'TODO' which have hints required me to google it and find out It required a specific 'Math/Coding language' like how 'move high' was translated into 'high = mid - 1 / low = mid + 1' and such. Whilst it is hard, I have to learn it (or atleast remember it) since I have to use it also in my work in the industry when I graduate. Also it is quite valuable also since it allows me to understand and recognize the code of algorithms and for me to know more about how they work.
+ 2.
+  We count the steps since it allows us to backtrack and re-examine which steps failed or had errors, like the previous tasks had us question and answer why some of the steps failed or gave the incorrect answer. Also it allows for us to be more specific and also easier for us to assess the situation in the code and how it should be fixed or modified for it to work the process properly and give good outputs that coincide with what we want.
